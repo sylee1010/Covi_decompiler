@@ -1,0 +1,10 @@
+Vineflower
+Copyright Vineflower contributors
+https://github.com/Vineflower/vineflower
+https://vineflower.org/
+
+Vineflower is licensed under the Apache License, Version 2.0.
+The full license text is stored next to this notice as APACHE-2.0.txt.
+
+This application does not execute Vineflower on Java 8.
+Vineflower 1.12.0 requires Java 17 or newer.

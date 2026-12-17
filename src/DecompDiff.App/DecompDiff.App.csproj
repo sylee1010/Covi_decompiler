@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CS.Decomp</AssemblyName>
+    <RootNamespace>DecompDiff.App</RootNamespace>
+    <!-- 버전은 수정 규모에 따라 올린다. 작은 수정은 1.0.x, 기능 추가는 1.x.0, 큰 변경은 x.0.0. -->
+    <Version>1.0.2</Version>
+    <AssemblyVersion>1.0.2.0</AssemblyVersion>
+    <FileVersion>1.0.2.0</FileVersion>
+    <InformationalVersion>1.0.2</InformationalVersion>
+    <ApplicationIcon>Assets\Diff.ico</ApplicationIcon>
+    <Product>CS.Decomp</Product>
+    <Description>로컬 Java Class, .NET DLL 디컴파일 및 코드 비교</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <!-- 배포본에 포함하는 .NET 런타임. 2026-12-08 보안 패치. -->
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Diff.ico" />
+    <None Include="Assets\Diff.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DecompDiff.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DecompDiff.Core\DecompDiff.Core.csproj" />
+    <ProjectReference Include="..\DecompDiff.Decompiler\DecompDiff.Decompiler.csproj" />
+    <ProjectReference Include="..\DecompDiff.Diff\DecompDiff.Diff.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(BundleRuntimeZip)' == ''">
+    <Content Include="..\..\tools\decompiler\cfr-0.152.jar" Link="tools\decompiler\cfr-0.152.jar" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\..\tools\decompiler\vineflower-1.12.0.jar" Link="tools\decompiler\vineflower-1.12.0.jar" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\..\tools\decompiler\CFR-LICENSE.txt" Link="tools\decompiler\CFR-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\..\tools\decompiler\APACHE-2.0.txt" Link="tools\decompiler\APACHE-2.0.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\..\tools\decompiler\VINEFLOWER-NOTICE.txt" Link="tools\decompiler\VINEFLOWER-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(BundleRuntimeZip)' != ''">
+    <EmbeddedResource Include="$(BundleRuntimeZip)" LogicalName="DecompDiff.App.Bundle.jre.zip" />
+    <EmbeddedResource Include="..\..\tools\decompiler\cfr-0.152.jar" LogicalName="DecompDiff.App.Bundle.cfr-0.152.jar" />
+    <EmbeddedResource Include="..\..\tools\decompiler\vineflower-1.12.0.jar" LogicalName="DecompDiff.App.Bundle.vineflower-1.12.0.jar" />
+    <EmbeddedResource Include="..\..\tools\decompiler\CFR-LICENSE.txt" LogicalName="DecompDiff.App.Bundle.CFR-LICENSE.txt" />
+    <EmbeddedResource Include="..\..\tools\decompiler\APACHE-2.0.txt" LogicalName="DecompDiff.App.Bundle.APACHE-2.0.txt" />
+    <EmbeddedResource Include="..\..\tools\decompiler\VINEFLOWER-NOTICE.txt" LogicalName="DecompDiff.App.Bundle.VINEFLOWER-NOTICE.txt" />
+    <EmbeddedResource Include="$(BundleRuntimeNote)" LogicalName="DecompDiff.App.Bundle.JAVA-RUNTIME.txt" Condition="'$(BundleRuntimeNote)' != ''" />
+  </ItemGroup>
+
+</Project>

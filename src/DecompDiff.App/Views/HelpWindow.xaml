@@ -1,0 +1,47 @@
+<Window x:Class="DecompDiff.App.Views.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="사용 안내"
+        Icon="pack://application:,,,/CS.Decomp;component/Assets/Diff.ico"
+        Width="680"
+        Height="560"
+        MinWidth="520"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        Background="#F4F6F8"
+        FontFamily="Malgun Gothic"
+        FontSize="14">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+        <TextBlock TextWrapping="Wrap" LineHeight="24">
+            CS.Decomp는 두 개의 Java .class 파일 또는 두 폴더를 PC 안에서 디컴파일하고, 생성된 소스를 좌우로 비교합니다. 창 왼쪽 아래에 버전이 표시됩니다.
+            폴더 비교는 하위 폴더까지 상대 경로가 같은 .class 파일을 맞춥니다.
+            파일을 외부 웹사이트로 업로드하지 않습니다.
+            <LineBreak/><LineBreak/>
+            원본 .class 파일은 읽기만 하며 수정하거나 덮어쓰지 않습니다. 작업 후 SHA256 해시를 다시 계산해 변경 여부를 확인합니다.
+            <LineBreak/><LineBreak/>
+            디컴파일 임시 파일은 %TEMP%\DecompDiff\{작업ID}에 만들고, 작업이 끝나면 삭제합니다. 삭제하지 못하면 %LocalAppData%\DecompDiff\logs 에 기록합니다.
+            <LineBreak/><LineBreak/>
+            기본 엔진은 CFR 0.152입니다. 배포본은 CS.Decomp.exe 한 파일이고, 처음 실행할 때 Java와 디컴파일 엔진을 사용자 폴더에 풀어서 PC에 Java나 .NET을 따로 설치하지 않아도 됩니다.
+            Vineflower 1.12.0은 Java 17 이상이 필요합니다. 엔진은 %LocalAppData%\DecompDiff\settings.json 의 engine 값으로 바꿀 수 있습니다.
+            <LineBreak/><LineBreak/>
+            디컴파일 결과는 원래 Java 소스와 완전히 같지 않을 수 있습니다. 같은 엔진과 같은 옵션으로 두 파일을 처리해 비교의 기준을 맞춥니다.
+            <LineBreak/><LineBreak/>
+            비교 옵션은 차이 판정에만 쓰입니다. 화면에 보이는 코드와 저장되는 .java 파일은 디컴파일 원문입니다.
+            문자열 리터럴 안의 내용은 지우거나 바꾸지 않습니다.
+            <LineBreak/><LineBreak/>
+            추가된 줄은 초록, 삭제된 줄은 빨강, 수정된 줄은 노랑으로 표시합니다. 추가·삭제된 줄은 반대쪽에 빈 줄로 맞춰 둡니다.
+            F7과 Shift+F7로 차이 구간을 이동하면 좌우가 같은 구간을 보여 줍니다. 세로 스크롤은 서로 따라가고, 가로 스크롤은 각 패널에서 따로 움직입니다.
+            중앙 스플리터를 드래그하면 좌우 너비가 반대로 조절됩니다. 창 크기는 기본적으로 고정이고, 창 크기 조절을 켜면 테두리 조절과 최대화가 가능합니다.
+            긴 줄 자동 줄바꿈은 기본으로 꺼져 있습니다. Ctrl과 마우스 휠로 글자 크기를 바꿉니다.
+            <LineBreak/><LineBreak/>
+            코드 색은 Visual Studio 2022 라이트 테마와 같고, 줄 간격도 그 편집기에 맞춥니다. 키워드는 파랑, 제어문은 보라, 문자열은 빨강, 주석은 초록, 숫자는 청록, 형식 이름은 틸, 메서드는 갈색, 변수는 남색입니다. 이름에 커서를 두고 F12를 누르면 그 정의로 이동합니다. 호출은 인자 개수가 같은 메서드로 가고, 이미 정의 위에 있으면 그 자리에 남습니다. Ctrl+- 로 이전 위치, Ctrl+Shift+- 로 다시 이동합니다. 코드를 드래그해 선택하고 Ctrl+C로 복사할 수 있습니다. 문자를 선택한 뒤 Ctrl+F를 누르면 그 문자로 검색이 열립니다. F3과 다음 F3은 다음 일치, F2와 이전 F2는 이전 일치입니다. 일치한 곳마다 줄 번호 옆에 빨간 점이 표시되고, 닫으면 사라집니다. 작업 모드는 C# DLL 디컴파일, Java 단일 파일 디컴파일, Java 폴더 비교, Java 단일 파일 비교입니다. 결과가 없으면 팝업으로 알리고, 작업 모드를 바꾸면 찾기가 초기화됩니다.
+            <LineBreak/><LineBreak/>
+            작업 모드는 C# DLL 디컴파일, Java 단일 파일 디컴파일, Java 폴더 비교, Java 단일 파일 비교 중 하나만 보여 줍니다. 기본은 C# DLL 디컴파일입니다. DLL 디컴파일은 .NET DLL이나 EXE를 열어 왼쪽 트리에서 형식과 멤버를 고르면 C# 소스를 보여 줍니다. 트리 오른쪽 위의 펼치기와 접기 아이콘은 한 단계씩 열거나 닫습니다. 전체 소스와 프로젝트 저장이 있습니다. 단일 파일 디컴파일은 .class 파일 하나의 소스만 만듭니다. 모드를 바꿔도 입력한 경로와 끝난 비교 결과는 지우지 않습니다.
+            Diff 저장은 사용자가 고른 폴더에 Java 소스, HTML 보고서, Markdown 보고서, 텍스트 보고서를 만듭니다.
+            HTML 리포트는 기준 폴더 이름으로 제안한 파일명으로 저장합니다. 저장 전에 파일명과 위치를 바꿀 수 있습니다. 상세 Diff는 처음에 접혀 있고, Diff 보기나 전체 상세 펼치기로 엽니다.
+            저장이 끝나면 완료 창에서 위치와 파일명을 확인하고, 창을 닫으면 그 폴더가 열립니다.
+            폴더 비교 목록은 처음에 전체 파일을 보여 주고, 변경 파일만을 누르면 동일한 파일을 숨깁니다. HTML 리포트는 처음에 변경된 파일만 보여 주고, 전체를 누르면 동일한 파일도 보입니다. 요약의 동일 개수는 숨겨도 바뀌지 않습니다.
+            폴더 트리는 폴더와 파일 아이콘, 연결선과 함께 목록과 같은 비교 결과, 기준 수정일, 비교 수정일, 차이점을 보여 줍니다. 펼치기와 접기는 한 단계씩 동작하고, 세로 스크롤이 생기면 버튼은 스크롤 너비만큼 왼쪽으로 이동합니다. HTML 리포트의 트리는 계층과 상태를 보여 주고, 코드는 편집기와 같은 색입니다.
+        </TextBlock>
+    </ScrollViewer>
+</Window>
